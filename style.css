@@ -1,0 +1,29 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f8;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #1f4e79;
+}
+
+.dashboard {
+    background-color: white;
+    width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #aaa;
+}
+
+.dashboard h2 {
+    color: #333;
+}
+
+.dashboard p {
+    font-size: 18px;
+    padding: 8px;
+}
