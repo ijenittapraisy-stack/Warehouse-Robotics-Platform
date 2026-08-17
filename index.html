@@ -16,7 +16,98 @@
         <p>Robot Status: <b>All Robots Operational</b></p>
         <p>Pending Tasks: <b>5</b></p>
         <p>Completed Tasks: <b>12</b></p>
+
+        <h3>Robot Details</h3>
+
+        <div id="robotList">
+            Loading robots...
+        </div>
+        <h3>Inventory Details</h3>
+        <div id="inventoryList">
+            Loading inventory...
+        </div>
+        <h3>Task Details</h3>
+        <div id="taskList">
+            Loading tasks...
+        </div>
     </div>
+<script>
+async function loadRobots() {
+    try {
+        const response = await fetch("http://localhost:5000/api/robots");
+        const robots = await response.json();
+
+        const robotList = document.getElementById("robotList");
+        robotList.innerHTML = "";
+
+        robots.forEach(robot => {
+            const robotItem = document.createElement("p");
+
+            robotItem.innerHTML =
+                "<strong>" + robot.name + "</strong> - " + robot.status;
+
+            robotList.appendChild(robotItem);
+        });
+
+    } catch (error) {
+        document.getElementById("robotList").innerHTML =
+            "Unable to load robot data.";
+    }
+}
+
+
+async function loadInventory() {
+    try {
+        const response = await fetch("http://localhost:5000/api/inventory");
+        const inventory = await response.json();
+
+        const inventoryList = document.getElementById("inventoryList");
+        inventoryList.innerHTML = "";
+
+        inventory.forEach(item => {
+            const inventoryItem = document.createElement("p");
+
+            inventoryItem.innerHTML =
+                "<strong>" + item.item + "</strong> - Quantity: "
+                + item.quantity + " - Location: " + item.location;
+
+            inventoryList.appendChild(inventoryItem);
+        });
+
+    } catch (error) {
+        document.getElementById("inventoryList").innerHTML =
+            "Unable to load inventory data.";
+    }
+}
+async function loadTasks() {
+    try {
+        const response = await fetch("http://localhost:5000/api/tasks");
+        const tasks = await response.json();
+
+        const taskList = document.getElementById("taskList");
+        taskList.innerHTML = "";
+
+        tasks.forEach(task => {
+            const taskItem = document.createElement("p");
+
+            taskItem.innerHTML =
+                "<strong>Task-" + task.id + "</strong> - "
+                + task.task + " - "
+                + task.robot + " - "
+                + task.status;
+
+            taskList.appendChild(taskItem);
+        });
+
+    } catch (error) {
+        document.getElementById("taskList").innerHTML =
+            "Unable to load task data.";
+    }
+}
+loadRobots();
+loadInventory();
+loadTasks();
+</script>
 
 </body>
 </html>
